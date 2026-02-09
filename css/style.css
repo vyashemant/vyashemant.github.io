@@ -514,12 +514,35 @@ h3 {
   border-radius: 12px;
   border: 1px solid var(--border);
   font-family: "Manrope", "Segoe UI", sans-serif;
+  max-width: 100%;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+  max-height: 220px;
+  overflow: auto;
 }
 
 .contact-list {
   display: grid;
   gap: 8px;
   margin-top: 16px;
+}
+
+.form-success {
+  display: none;
+  margin: 16px 0 24px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff4e6;
+  color: var(--accent-dark);
+  border: 1px solid rgba(194, 130, 60, 0.35);
+  font-weight: 600;
+}
+
+.form-success.show {
+  display: block;
 }
 
 .social-list {

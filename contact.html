@@ -33,6 +33,9 @@
           <h1>Let's Connect</h1>
           <p class="lead">Have a project in mind or just want to say hi? I'd love to hear from you.</p>
         </div>
+        <div id="form-success" class="form-success" role="status" aria-live="polite">
+          Thanks! Your message was sent successfully.
+        </div>
         <div class="grid two">
           <div class="card">
             <h2>Contact Details</h2>
@@ -93,7 +96,7 @@
               </a>
             </div>
           </div>
-          <form class="card contact-form" action="https://formspree.io/f/mlgwdbdq" method="post">
+          <form class="card contact-form" id="contact-form" action="https://formspree.io/f/mlgwdbdq" method="post">
             <label>
               Name
               <input type="text" name="name" id="contact-name" placeholder="Your name" required>
@@ -162,24 +165,31 @@
   </footer>
   <script>
     const form = document.querySelector("#contact-form");
-    form.addEventListener("submit", (event) => {
+    const successBanner = document.querySelector("#form-success");
+
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
+      const formData = new FormData(form);
 
-      const name = document.querySelector("#contact-name").value.trim();
-      const email = document.querySelector("#contact-email").value.trim();
-      const message = document.querySelector("#contact-message").value.trim();
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { "Accept": "application/json" },
+          body: formData
+        });
 
-      const subject = "Portfolio inquiry";
-      const bodyLines = [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        "",
-        "Message:",
-        message
-      ];
-
-      const mailto = `mailto:hemantvikramvyas@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
-      window.location.href = mailto;
+        if (response.ok) {
+          form.reset();
+          successBanner.classList.add("show");
+          successBanner.textContent = "Thanks! Your message was sent successfully.";
+        } else {
+          successBanner.classList.add("show");
+          successBanner.textContent = "Sorry, something went wrong. Please try again.";
+        }
+      } catch (error) {
+        successBanner.classList.add("show");
+        successBanner.textContent = "Network error. Please try again.";
+      }
     });
   </script>
 </body>
