@@ -424,6 +424,29 @@ h3 {
   padding-left: 18px;
 }
 
+.resume-list.compact {
+  margin-top: 8px;
+  gap: 6px;
+}
+
+.resume-skill-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.resume-skill-item {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: #fff;
+}
+
+.resume-skill-item h3 {
+  margin-bottom: 4px;
+  font-size: 1.05rem;
+}
+
 .resume-block {
   display: grid;
   gap: 12px;
@@ -582,7 +605,8 @@ h3 {
   .grid.two,
   .grid.three,
   .resume-grid,
-  .resume-hero-grid {
+  .resume-hero-grid,
+  .resume-skill-grid {
     grid-template-columns: 1fr;
   }
 
