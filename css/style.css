@@ -575,6 +575,12 @@ h3 {
   font-size: 16px;
 }
 
+.social-button .social-icon-img {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
 .social-button:hover {
   transform: translateY(-2px);
   background: var(--accent-dark);
@@ -607,6 +613,12 @@ h3 {
 
 .social-icon i {
   font-size: 18px;
+}
+
+.social-icon-img {
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .social-icon:hover {
